@@ -422,13 +422,16 @@ export function createGalaxy(canvas, worlds, opts = {}) {
       camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
       renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight);
     },
-    get mode() { return mode; }
+    get mode() { return mode; },
+    setPaused(v) { paused = v; }
   };
 
   /* ---------- loop ---------- */
   const clock = new THREE.Clock();
   const tmpV = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  let paused = false;
   function tick() {
+    if (paused) { clock.getDelta(); requestAnimationFrame(tick); return; }
     const dt = Math.min(opts.maxDt || .05, clock.getDelta()), T = clock.elapsedTime;
     scene.userData.bgStars.uniforms.uTime.value = T;
     galaxy.rotation.y += dt * (reduce ? 0 : .012);
