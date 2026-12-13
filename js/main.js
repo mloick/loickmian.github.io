@@ -1,6 +1,6 @@
 // Loick Mian's portfolio: I introduce myself, you board the ship, then you explore my universe.
 // Career data lives in content.js (WORLDS, LINKS). Interface copy lives in X below, written natively in EN and FR.
-import { WORLDS, LINKS } from "./content.js";
+import { WORLDS, LINKS, PROJECTS } from "./content.js";
 
 const WEB3FORMS_KEY = "98a5ced1-d2fd-4c80-ba9a-78023c1d476b";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -24,14 +24,12 @@ const X = {
     heroLead: "I'm Loick Mian, Digital Project Manager & Builder. My job is to solve real problems with solutions people actually use: a clearer process, a tool, an app, an AI workflow. From the first sketch to adoption.",
     board: "Board", boardTitle: "Board the ship", boardHint: "Hold the button. I'll show you around.",
     briefLink: "In a hurry? The 30-second brief", cvPdf: "Résumé (PDF)",
-    proofLive: "Live", proofSf: "Built solo · iOS, Android, web", proofTry: "Try the web app ↗", proofLabel: "Results from my missions",
-    proofStats: [["+", "60", "%", "faster case processing", "IMPACT PLUS", "impact"], ["−", "50", "%", "site trips, managed remotely", "Opti-Mall", "optimall"], ["", "85", "%", "adoption of the new tools", "IMPACT PLUS", "impact"], ["", "3", "", "platforms, product shipped solo", "SimuFlow", "simuflow"]],
     chartTitle: "Before → after", chartSub: "Each bar starts from the situation I found (indexed at 100).", chartRows: [["Case processing speed", 100, 160, "IMPACT PLUS"], ["Site trips", 100, 50, "Opti-Mall"], ["Sprint blockers", 100, 80, "DreamXR"], ["Engagement", 100, 135, "SOCAR Benin"]], chartBefore: "Before", chartAfter: "After",
     ringTitle: "Adoption", ringText: "of the new tools at IMPACT PLUS, with 30+ colleagues trained. A tool only counts once people use it.",
     shot: "SimuFlow screen, open full size",
     bubble: ["Hi, I'm Loick. Welcome to my universe!", "I'll be your guide. Hop in the ship when you're ready.", "Fun fact: I designed and built this whole site.", "Hold the yellow button and we're off.", "Click on me to learn more about me."],
     boarding: "Buckle up!",
-    tExplore: "Explore", tAbout: "About", tMethod: "Method", tSkills: "Skills", tImpact: "Impact", tContact: "Contact",
+    tExplore: "Explore", tAbout: "About", tMethod: "Method", tSkills: "Skills", tImpact: "Experience", tProjects: "Projects", tContact: "Contact",
     flightPlan: "Flight plan", home: "Home", backHome: "Back to the home screen", meetMe: "Click me to learn more about me",
     side: { studies: "Student job · alongside my studies", msc: "Student job · alongside my MSc year 1 at YNOV" }, sideGroup: "Student jobs, alongside my studies",
     kpiTitle: "In numbers", goal: "Goal", seeMission: "See the mission",
@@ -80,7 +78,11 @@ const X = {
       ["#eef1f8", "Languages", ["French (native)", "English (professional)"]]
     ],
     // impact
-    impactEy: "Impact", impactTitle: "Results, in numbers.",
+    impactEy: "Experience", impactTitle: "Five missions. Results first.",
+    xpTitle: "Professional missions", xpSide: "Alongside my studies", xpGo: "See it in the galaxy",
+    projectsEy: "Projects", projectsTitle: "Things I've built.", projectsSub: "What I build on my own, and what I shipped at EPITECH and YNOV. Filter, then open the code.", pAll: "All", pPerso: "Personal", pSchool: "School", pView: "Open",
+    marquee: ["Project management", "Scrum · PSPO", "ITSM / ITIL", "BPMN · draw.io", "React · TypeScript", "Three.js", "Blender", "AI agents", "Python", "CI/CD", "Change management", "Figma"],
+    meet3d: "Hi! Click me, I'll introduce myself.",
     stats: [["+", "60", "%", "faster case processing after digitising internal processes", "IMPACT PLUS", "impact"], ["~", "100", "%", "of processes digitised, in a few weeks", "Opti-Mall", "optimall"], ["−", "50", "%", "site trips, thanks to remote project management", "Opti-Mall", "optimall"], ["", "85", "%", "adoption of the new tools, 30+ colleagues trained", "IMPACT PLUS", "impact"], ["−", "20", "%", "sprint blockers, 3 teams in one rhythm", "DreamXR", "dreamxr"], ["+", "35", "%", "engagement after the digital marketing rollout", "SOCAR Benin", "socar"], ["", "1", "", "product shipped solo, on iOS, Android and web", "SimuFlow", "simuflow"], ["÷", "2", "", "workflow set-up time: the goal SimuFlow is built for", "Goal", "simuflow"]],
     roadmap: "Roadmap", rmStatus: "Status: <b>on track</b>. Next milestone: a permanent role from October 2027.",
     // contact
@@ -101,8 +103,6 @@ const X = {
   },
   fr: {
     resume: "CV", welcome: "Bienvenue dans mon univers",
-    proofLive: "En ligne", proofSf: "Conçu seul · iOS, Android, web", proofTry: "Essayer l'app web ↗", proofLabel: "Résultats de mes missions",
-    proofStats: [["+", "60", "%", "de rapidité de traitement des dossiers", "IMPACT PLUS", "impact"], ["−", "50", "%", "de déplacements sur site", "Opti-Mall", "optimall"], ["", "85", "%", "d'adoption des nouveaux outils", "IMPACT PLUS", "impact"], ["", "3", "", "plateformes, produit livré seul", "SimuFlow", "simuflow"]],
     chartTitle: "Avant → après", chartSub: "Chaque barre part de la situation trouvée à mon arrivée (base 100).", chartRows: [["Vitesse de traitement des dossiers", 100, 160, "IMPACT PLUS"], ["Déplacements sur site", 100, 50, "Opti-Mall"], ["Blocages de sprint", 100, 80, "DreamXR"], ["Engagement", 100, 135, "SOCAR Bénin"]], chartBefore: "Avant", chartAfter: "Après",
     ringTitle: "Adoption", ringText: "des nouveaux outils chez IMPACT PLUS, avec plus de 30 collaborateurs formés. Un outil ne compte que s'il est utilisé.",
     shot: "Écran SimuFlow, ouvrir en grand",
@@ -112,7 +112,7 @@ const X = {
     briefLink: "Pressé ? Le résumé en 30 secondes", cvPdf: "CV (PDF)",
     bubble: ["Bonjour, moi c'est Loick. Bienvenue dans mon univers !", "Je serai votre guide. Montez à bord quand vous êtes prêt.", "Petit secret : j'ai conçu et codé ce site de A à Z.", "Maintenez le bouton jaune, et c'est parti.", "Cliquez sur moi pour en savoir plus."],
     boarding: "Attachez vos ceintures !",
-    tExplore: "Explorer", tAbout: "Profil", tMethod: "Méthode", tSkills: "Compétences", tImpact: "Impact", tContact: "Contact",
+    tExplore: "Explorer", tAbout: "Profil", tMethod: "Méthode", tSkills: "Compétences", tImpact: "Expérience", tProjects: "Projets", tContact: "Contact",
     flightPlan: "Plan de vol", home: "Accueil", backHome: "Retour à l'accueil", meetMe: "Cliquez sur moi pour en savoir plus",
     side: { studies: "Job étudiant · en parallèle de mes études", msc: "Job étudiant · en parallèle de mon M1 à YNOV" }, sideGroup: "Jobs étudiants, en parallèle des études",
     kpiTitle: "En chiffres", goal: "Objectif", seeMission: "Voir la mission",
@@ -157,7 +157,11 @@ const X = {
       ["#ff8f6b", "Design & outils", ["Figma", "Maquettes & prototypes", "Démos produit"]],
       ["#eef1f8", "Langues", ["Français (langue maternelle)", "Anglais (professionnel)"]]
     ],
-    impactEy: "Impact", impactTitle: "Des résultats, chiffrés.",
+    impactEy: "Expérience", impactTitle: "Cinq missions. Les résultats d'abord.",
+    xpTitle: "Missions professionnelles", xpSide: "En parallèle des études", xpGo: "Voir dans la galaxie",
+    projectsEy: "Projets", projectsTitle: "Ce que j'ai construit.", projectsSub: "Ce que je construis de mon côté, et ce que j'ai livré à EPITECH et à YNOV. Filtrez, puis ouvrez le code.", pAll: "Tous", pPerso: "Perso", pSchool: "École", pView: "Ouvrir",
+    marquee: ["Gestion de projet", "Scrum · PSPO", "ITSM / ITIL", "BPMN · draw.io", "React · TypeScript", "Three.js", "Blender", "Agents IA", "Python", "CI/CD", "Conduite du changement", "Figma"],
+    meet3d: "Coucou ! Cliquez sur moi, je me présente.",
     stats: [["+", "60", "%", "de rapidité dans le traitement des dossiers, après numérisation des processus", "IMPACT PLUS", "impact"], ["~", "100", "%", "des processus numérisés, en quelques semaines", "Opti-Mall", "optimall"], ["−", "50", "%", "de déplacements sur site grâce au pilotage à distance", "Opti-Mall", "optimall"], ["", "85", "%", "d'adoption des nouveaux outils, plus de 30 collaborateurs formés", "IMPACT PLUS", "impact"], ["−", "20", "%", "de blocages de sprint, 3 équipes au même rythme", "DreamXR", "dreamxr"], ["+", "35", "%", "d'engagement après le déploiement du plan marketing digital", "SOCAR Bénin", "socar"], ["", "1", "", "produit livré en solo, sur iOS, Android et web", "SimuFlow", "simuflow"], ["÷", "2", "", "le temps de mise en place d'un workflow : l'objectif de SimuFlow", "Objectif", "simuflow"]],
     roadmap: "Feuille de route", rmStatus: "Statut : <b>dans les temps</b>. Prochain jalon : un CDI à partir d'octobre 2027.",
     contactEy: "Contact", contactTitle: "Et si votre équipe était la prochaine escale ?",
@@ -264,13 +268,12 @@ function applyLang() {
   if (!$("#sheet").hidden) openTab(tab, true);
   if (!$("#brief").hidden) buildBrief();
   if (!launched) say(bubbleI);
-  renderProof();
+  renderMarquee();
 }
-/* proof on the first screen: four results, each one opens its mission */
-function renderProof() {
-  const T = t(), ul = $("#proof"); ul.setAttribute("aria-label", T.proofLabel);
-  ul.innerHTML = T.proofStats.map((s, i) => `<li style="--i:${i}"><a href="#w-${s[5]}"><b>${s[0] ? `<small>${s[0]}</small>` : ""}<span class="n" data-n="${s[1]}">${s[1]}</span><sup>${s[2]}</sup></b><span class="pl">${esc(s[3])}</span><em>${esc(s[4])}</em></a></li>`).join("");
-  if (!renderProof.done) { renderProof.done = 1; setTimeout(() => $$("#proof .n").forEach(countUp), reduce ? 0 : 900); }
+/* skills ribbon along the horizon (two copies for a seamless loop) */
+function renderMarquee() {
+  const items = t().marquee.map(x => `<span>${esc(x)}</span><i>✦</i>`).join("");
+  $("#mq").innerHTML = `<div>${items}</div><div>${items}</div>`;
 }
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); }));
 
@@ -314,6 +317,27 @@ lb.addEventListener("pointerdown", holdStart);
 lb.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); launch(); } });
 lb.addEventListener("contextmenu", e => e.preventDefault());
 
+/* ================= the 3D guide ================= */
+let hero = null;
+function place3d() {
+  const c = $("#hero3d"); if (!hero) return;
+  const b = document.body.classList;
+  const onWelcome = !launched && !b.contains("sheet-open") && !b.contains("brief-open");
+  const onGuide = launched && !$("#guide").hidden && !b.contains("sheet-open") && !b.contains("brief-open");
+  const tgt = onWelcome ? $(".pad") : onGuide ? $("#guideAstro") : null;
+  const r = tgt && tgt.getBoundingClientRect();
+  const cls = (n, on) => { if (c.classList.contains(n) !== on) c.classList.toggle(n, on); };
+  if (!r || !r.width) { cls("off", true); hero.setPaused(true); return; }
+  const k = onGuide ? 2.3 : 1, w = r.width * k, h = r.height * k;
+  c.style.left = `${r.left + r.width / 2 - w / 2}px`; c.style.top = `${r.bottom - h * (onGuide ? .92 : 1)}px`;
+  c.style.width = `${w}px`; c.style.height = `${h}px`;
+  cls("mini", onGuide); cls("off", false); hero.setPaused(false);
+}
+function heroClick() {
+  if (launched) { location.hash = "about"; return; }
+  say(0, t().meet3d); setTimeout(() => { location.hash = "about"; }, reduce ? 0 : 1400);
+}
+
 function flash() { const f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 function launch() {
   if (launched) return; launched = true; cancelAnimationFrame(holdRaf);
@@ -321,6 +345,7 @@ function launch() {
   say(0, t().boarding);
   const pad = $(".pad"), wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   (async () => {
+    if (hero) { hero.hello(); await wait(900); $("#hero3d").classList.add("warp"); }
     pad.classList.add("boarding"); await wait(750);
     pad.classList.add("rumble"); await wait(450);
     pad.classList.add("liftoff"); $("#welcome").classList.add("leave"); await wait(900);
@@ -337,11 +362,11 @@ function backHome() {
   current = -1; tour = false; launched = false; $("#labels").style.display = "none";
   const pad = $(".pad"); pad.classList.remove("boarding", "rumble", "liftoff");
   $("#welcome").classList.remove("leave"); $("#welcome").hidden = false; document.body.classList.add("welcome");
-  holdEnd(); if (galaxy) galaxy.welcome();
+  holdEnd(); if (galaxy) galaxy.welcome(); $("#hero3d").classList.remove("warp");
   history.replaceState(null, "", location.pathname + location.search);
   bubbleI = 0; say(0); $("#launchBtn").focus({ preventScroll: true });
 }
-function showHUD() { $("#hud").hidden = false; $("#guide").hidden = false; $("#labels").style.display = ""; if (innerWidth > 1100 && store.get("planOpen", true)) $("#plan").hidden = false; else $("#planBtn").hidden = false; setTabUI("explore"); }
+function showHUD() { $("#hero3d").classList.remove("warp"); $("#hud").hidden = false; $("#guide").hidden = false; $("#labels").style.display = ""; if (innerWidth > 1100 && store.get("planOpen", true)) $("#plan").hidden = false; else $("#planBtn").hidden = false; setTabUI("explore"); }
 function skipWelcome() { launched = true; document.body.classList.remove("welcome"); $("#welcome").hidden = true; if (galaxy) galaxy.skipIntro(); showHUD(); }
 
 /* ================= guide (mini me, in the corner) ================= */
@@ -473,16 +498,17 @@ const SHEETS = {
       <div><p class="big">${esc(T.aboutLede)}</p><ul class="blist">${T.aboutLog.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div></div>
     <div class="role-box"><p>${esc(T.roleBox)}</p><span>${esc(T.roleSub)}</span></div>
     <div class="three">${T.principles.map((p, i) => `<div class="card"><span class="n">0${i + 1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join("")}</div>`; },
-  method() { const T = t(); return `${eyebrow(2, T.methodEy)}<h2>${esc(T.methodTitle)}</h2><p class="sub">${esc(T.methodSub)}</p>
+  method() { const T = t(); return `${eyebrow(5, T.methodEy)}<h2>${esc(T.methodTitle)}</h2><p class="sub">${esc(T.methodSub)}</p>
     <p class="mono triad-k">${esc(T.triadTitle)}</p>
     <div class="triad-wrap"><div class="triad" id="triad">${triadSVG()}</div><div id="triadInfo"></div></div>
     <ol class="pipeline">${T.pipeline.map((p, i) => `<li><span class="pn">${i + 1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></li>`).join("")}</ol>`; },
-  skills() { const T = t(); return `${eyebrow(3, T.skillsEy)}<h2>${esc(T.skillsTitle)}</h2>
+  skills() { const T = t(); return `${eyebrow(4, T.skillsEy)}<h2>${esc(T.skillsTitle)}</h2>
     <div class="helm-grid"><div class="wheel-box"><svg class="wheel" id="wheel" viewBox="-160 -160 320 320" role="img" aria-label="Skills wheel"></svg><div class="pointer"></div></div>
       <div><div class="skill-tabs" role="tablist">${LINKS.map((l, i) => `<button role="tab" data-skill="${i}" aria-selected="${i === skill}">${esc(l[lang].name)}</button>`).join("")}</div><div class="card skill-card" id="skillCard"></div></div></div>
     <div class="matrix">${T.matrix.map(([c, n, items]) => `<div class="card" style="--c:${c}"><h3><i></i>${esc(n)}</h3><div class="chips">${items.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("")}</div>`; },
-  impact() { const T = t(), span = [2021, 2027.8], pct = v => ((v - span[0]) / (span[1] - span[0])) * 100; return `${eyebrow(4, T.impactEy)}<h2>${esc(T.impactTitle)}</h2>
+  impact() { const T = t(), span = [2021, 2027.8], pct = v => ((v - span[0]) / (span[1] - span[0])) * 100; return `${eyebrow(2, T.impactEy)}<h2>${esc(T.impactTitle)}</h2>
     <div class="stat-grid">${T.stats.map(s => `<button class="stat" data-go="${s[5]}"><b>${s[0] ? `<small>${s[0]}</small>` : ""}<span class="n" data-n="${s[1]}" style="display:inline;margin:0;font:inherit;color:inherit">${s[1]}</span><sup>${s[2]}</sup></b><span>${esc(s[3])}</span><em>${esc(s[4])} <i>${esc(T.seeMission)} →</i></em></button>`).join("")}</div>
+    ${xpTimeline()}
     <div class="card roadmap"><h3>${esc(T.roadmap)}</h3><div class="rm" style="margin-top:14px">${PHASES.map(ph => { const [a, b] = RM[ph]; return `<span>${esc(T.phases[ph][0])}</span><div class="bar"><i style="left:${pct(a)}%;width:${pct(b) - pct(a)}%"></i></div>`; }).join("")}</div>
       <div class="rm-axis"><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div><p class="rm-status">${T.rmStatus}</p></div>
     <div class="charts"><div class="card chart-card"><h3>${esc(T.chartTitle)}</h3><p class="csub">${esc(T.chartSub)}</p>
@@ -491,7 +517,17 @@ const SHEETS = {
           <div class="ba-bars"><div class="ba-bar before" style="--w:${a / 1.7}%"><span>${esc(T.chartBefore)} · ${a}</span></div><div class="ba-bar after ${b < a ? "down" : "up"}" style="--w:${b / 1.7}%"><span>${esc(T.chartAfter)} · ${b}</span></div></div></div>`).join("")}</div></div>
       <div class="card ring-card"><div class="ring-box"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="50"/><circle class="rp" cx="60" cy="60" r="50" style="--p:.85"/></svg>
         <div class="ring-n"><b><span class="n" data-n="85">85</span><sup>%</sup></b></div></div><h3>${esc(T.ringTitle)}</h3><p>${esc(T.ringText)}</p></div></div>`; },
-  contact() { const T = t(); return `<div class="contact-head"><div>${eyebrow(5, T.contactEy)}<h2>${esc(T.contactTitle)}</h2><p class="sub">${esc(T.contactSub)}</p>
+  projects() { const T = t(); return `${eyebrow(3, T.projectsEy)}<h2>${esc(T.projectsTitle)}</h2><p class="sub">${esc(T.projectsSub)}</p>
+    <div class="pfilter" role="group" aria-label="${esc(T.projectsEy)}">${[["all", T.pAll], ["perso", T.pPerso], ["school", T.pSchool]].map(([k, l]) => `<button data-pf="${k}" aria-pressed="${k === pFilter}">${esc(l)}<i>${k === "all" ? PROJECTS.length : PROJECTS.filter(p => p.kind === k).length}</i></button>`).join("")}</div>
+    <div class="pgrid">${PROJECTS.map((p, i) => { const c = p[lang]; const icon = p.logo ? `<span class="tile" style="background:${p.tile}"><img src="assets/logos/${p.logo}" alt="" loading="lazy"></span>` : `<span class="tile mark" style="--tc:${p.color};font-size:${p.mark.length > 2 ? 12 : 16}px" aria-hidden="true">${esc(p.mark)}</span>`;
+      return `<article class="pcard${i === 0 ? " big" : ""}" data-kind="${p.kind}" style="--pc:${p.color}"${pFilter !== "all" && pFilter !== p.kind ? " hidden" : ""}>
+        <div class="pc-top">${icon}<span class="pc-kind">${esc(p.kind === "school" ? `${p.school} · ${p.year}` : `${T.pPerso} · ${p.year}`)}</span></div>
+        <h3>${esc(c.name)}</h3><p class="pc-tag">${esc(c.tag)}</p><p class="pc-text">${esc(c.text)}</p>
+        ${p.kpi ? `<p class="pc-kpi"><b>${esc(p.kpi[0])}</b><span>${esc(p.kpi[1].split(" · ")[lang === "fr" ? 1 : 0])}</span></p>` : ""}
+        <div class="pc-stack">${p.stack.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+        ${p.links ? `<div class="pc-links">${p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${esc(l[lang])} ↗</a>`).join("")}</div>` : ""}
+      </article>`; }).join("")}</div>`; },
+  contact() { const T = t(); return `<div class="contact-head"><div>${eyebrow(6, T.contactEy)}<h2>${esc(T.contactTitle)}</h2><p class="sub">${esc(T.contactSub)}</p>
       <div class="row" style="margin-top:22px"><button class="btn primary" id="toForm">${esc(T.letsBuild)}</button><a class="btn" href="https://www.linkedin.com/in/loick-mian-843382281" target="_blank" rel="noopener">${esc(T.letsLink)} ↗</a></div></div>
       <div class="endguide" aria-hidden="true"><div class="bubble on">${esc(T.endLine)}</div><svg class="astro" viewBox="0 0 160 230">${astroSVG("e")}</svg></div></div>
     <div class="contact-grid"><form class="card cform" id="cform" novalidate><h3>${esc(T.formTitle)}</h3>
@@ -530,10 +566,27 @@ function openTab(name, silent) {
   if (name === "impact") { $$("#sheetBody .stat .n").forEach(countUp); $$("#sheetBody .stat[data-go]").forEach(b => b.addEventListener("click", () => { if (!launched) skipWelcome(); go(idx(b.dataset.go)); })); }
   if (name === "method") { showTriad(triadK); $$("#triad .tc").forEach(c => { c.addEventListener("click", () => { triadTouched = true; showTriad(c.dataset.k); }); c.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) { triadTouched = true; showTriad(c.dataset.k); } }); }); }
   if (name === "contact") bindForms();
+  if (name === "impact") $$("#sheetBody [data-goid]").forEach(b => b.addEventListener("click", () => { if (!launched) skipWelcome(); go(idx(b.dataset.goid)); }));
+  if (name === "projects") $$("#sheetBody [data-pf]").forEach(b => b.addEventListener("click", () => { pFilter = b.dataset.pf;
+    $$("#sheetBody [data-pf]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $$("#sheetBody .pcard").forEach(c => { const show = pFilter === "all" || c.dataset.kind === pFilter; if (show && c.hidden) { c.hidden = false; c.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 0 : 420, easing: "cubic-bezier(.16,1,.3,1)" }); } else if (!show) c.hidden = true; }); }));
   bindCopy();
   watchIn($("#sheetBody"), $("#sheet .sheet-in"), silent);
   if (FX && !silent) { FX.smooth($("#sheet .sheet-in"), $("#sheetBody")); FX.resetScroll($("#sheet .sheet-in")); FX.revealSheet($("#sheetBody"), $("#sheet .sheet-in")); }
   if (galaxy && galaxy.setPaused) galaxy.setPaused(true);
+}
+let pFilter = "all";
+/* professional missions, newest first, with what I actually did */
+function xpTimeline() {
+  const T = t();
+  const pro = ["konica", "optimall", "dreamxr", "impact", "socar"].map(id => { const w = byId(id), c = w[lang];
+    return `<li class="xpi" style="--c:${w.color}"><span class="xpi-dot" aria-hidden="true"></span><div class="xpi-when">${redacted(c.period)}</div>
+      <div class="xpi-card"><div class="xpi-h">${tile(w)}<div><h4>${esc(c.role)}</h4><p>${esc(c.name.split(" · ")[0])} · ${esc(c.place)}</p></div></div>
+        <ul>${c.log.slice(0, 3).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+        ${w.kpi ? `<div class="xpi-kpi">${w.kpi.map(k => `<span><b>${k[0]}${k[1]}${k[2]}</b> ${esc(lang === "fr" ? k[4] : k[3])}</span>`).join("")}</div>` : ""}
+        <button class="xpi-go" data-goid="${id}">${esc(T.xpGo)} →</button></div></li>`; }).join("");
+  const side = ["intermarche", "fiveguys", "alyce", "superu", "kungfu"].map(id => { const w = byId(id), c = w[lang]; return `<button class="side" data-goid="${id}">${tile(w)}<span><b>${esc(c.name)}</b><em>${esc(c.role)} · ${redacted(c.period)}</em></span></button>`; }).join("");
+  return `<h3 class="sec-h">${esc(T.xpTitle)}</h3><ol class="xp-tl">${pro}</ol><h3 class="sec-h">${esc(T.xpSide)}</h3><div class="side-row">${side}</div>`;
 }
 /* charts grow once they are actually seen */
 function watchIn(body, scroller, instant) {
@@ -555,17 +608,15 @@ function countUp(el) {
 let skill = 0, turned = 0, helmTouched = false;
 function buildWheel() {
   const spokes = LINKS.map((l, i) => { const a = i * Math.PI / 3, x = Math.sin(a), y = -Math.cos(a);
-    return `<g class="spoke" data-skill="${i}"><line x1="${x * 30}" y1="${y * 30}" x2="${x * 124}" y2="${y * 124}" stroke="#2c3768" stroke-width="9" stroke-linecap="round"/><circle class="hd" cx="${x * 138}" cy="${y * 138}" r="18"/><text class="num" x="${x * 138}" y="${y * 138 + 4.5}" text-anchor="middle" style="transform-box:fill-box;transform-origin:center">0${i + 1}</text></g>`; }).join("");
+    return `<g class="spoke" data-skill="${i}"><line x1="${x * 30}" y1="${y * 30}" x2="${x * 124}" y2="${y * 124}" stroke="#2c3768" stroke-width="9" stroke-linecap="round"/><g transform="translate(${(x * 138).toFixed(2)} ${(y * 138).toFixed(2)})"><circle class="hd" r="18"/><g class="numr"><text class="num" y="4.5" text-anchor="middle">0${i + 1}</text></g></g></g>`; }).join("");
   const ticks = Array.from({ length: 36 }, (_, i) => { const a = i * Math.PI / 18; return `<line x1="${Math.sin(a) * 100}" y1="${-Math.cos(a) * 100}" x2="${Math.sin(a) * 106}" y2="${-Math.cos(a) * 106}" stroke="rgba(103,232,249,.35)"/>`; }).join("");
-  $("#wheel").innerHTML = `<g class="rot" id="wheelRot" style="transform:rotate(${-turned * 60}deg)"><circle r="112" fill="none" stroke="#2c3768" stroke-width="14"/><circle r="112" fill="none" stroke="rgba(103,232,249,.5)"/>${ticks}${spokes}<circle r="34" fill="#0d1330" stroke="#67e8f9" stroke-width="1.5"/><text id="hubTxt" y="5" text-anchor="middle" font-family="Archivo,Arial" font-size="15" font-weight="800" fill="#67e8f9" style="transform-box:fill-box;transform-origin:center">LM</text></g>`;
+  $("#wheel").innerHTML = `<g class="rot" id="wheelRot" transform="rotate(${-turned * 60})"><circle r="112" fill="none" stroke="#2c3768" stroke-width="14"/><circle r="112" fill="none" stroke="rgba(103,232,249,.5)"/>${ticks}${spokes}<circle r="34" fill="#0d1330" stroke="#67e8f9" stroke-width="1.5"/><text id="hubTxt" y="5" text-anchor="middle" font-family="Archivo,Arial" font-size="15" font-weight="800" fill="#67e8f9">LM</text></g>`;
   $$("#wheel .spoke").forEach(g => g.addEventListener("click", () => { helmTouched = true; showSkill(+g.dataset.skill); }));
 }
 function showSkill(i, silent) {
   if (!$("#wheel")) return;
   let d = ((i - skill) % 6 + 6) % 6; if (d > 3) d -= 6; turned += d; skill = i;
-  const rot = -turned * 60;
-  $("#wheelRot").style.transform = `rotate(${rot}deg)`;
-  $$("#wheel .num, #hubTxt").forEach(n => n.style.transform = `rotate(${-rot}deg)`);
+  turnWheel(-turned * 60);
   $$("#wheel .spoke").forEach(g => g.classList.toggle("on", +g.dataset.skill === i));
   $$("#sheetBody [role=tab]").forEach(b => b.setAttribute("aria-selected", String(+b.dataset.skill === i)));
   const L = LINKS[i], T = t();
@@ -577,6 +628,23 @@ function showSkill(i, silent) {
   if (!silent) { const c = $("#skillCard"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "swap .45s"; }
 }
 setInterval(() => { if (!helmTouched && !reduce && tab === "skills" && !$("#sheet").hidden) showSkill((skill + 1) % 6); }, 5000);
+
+/* the wheel turns with SVG attributes, not CSS transforms: every number stays upright and centred in its
+   circle in every browser (Safari ignored transform-box on <text>, which made numbers drift and hide) */
+let wheelAngle = 0, wheelRaf = 0;
+function setWheel(a) {
+  wheelAngle = a; const r = $("#wheelRot"); if (!r) return;
+  r.setAttribute("transform", `rotate(${a.toFixed(3)})`);
+  $$("#wheel .numr").forEach(n => n.setAttribute("transform", `rotate(${(-a).toFixed(3)})`));
+  const hub = $("#hubTxt"); if (hub) hub.setAttribute("transform", `rotate(${(-a).toFixed(3)})`);
+}
+function turnWheel(to) {
+  cancelAnimationFrame(wheelRaf);
+  const from = wheelAngle; if (reduce || !$("#wheelRot")) return setWheel(to);
+  const t0 = performance.now(), D = 1000, ease = k => 1 - Math.pow(1 - k, 4);
+  const step = now => { const k = Math.min(1, (now - t0) / D); setWheel(from + (to - from) * ease(k)); if (k < 1) wheelRaf = requestAnimationFrame(step); };
+  wheelRaf = requestAnimationFrame(step);
+}
 
 /* ================= 30-second brief ================= */
 function buildBrief() {
@@ -660,9 +728,14 @@ async function boot() {
   document.body.classList.add("welcome");
   applyLang(); say(0);
   const unhide = setTimeout(() => document.documentElement.classList.remove("pre"), 2500);
-  import("./fx.js").then(m => { FX = m; clearTimeout(unhide); FX.heroIn(); FX.magnetic(".btn.gold, .btn.primary, .proof-phone, #proof a"); })
+  import("./fx.js").then(m => { FX = m; clearTimeout(unhide); FX.heroIn(); FX.magnetic(".btn.gold, .btn.primary, .fast a"); })
     .catch(e => { console.warn("motion layer off", e); document.documentElement.classList.remove("pre"); });
   try {
+    import("./hero3d.js").then(m => m.createHero($("#hero3d"), { reduce, onClick: heroClick })).then(h => {
+      hero = h; document.body.classList.add("has3d"); place3d();
+      let q3 = 0; new MutationObserver(rs => { if (q3 || rs.every(r => r.target.id === "hero3d")) return; q3 = requestAnimationFrame(() => { q3 = 0; place3d(); }); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
+      addEventListener("resize", place3d);
+    }).catch(e => console.warn("3D guide off", e));
     const { createGalaxy } = await import("./scene.js");
     galaxy = createGalaxy($("#gl"), WORLDS, { reduce, calm: true, maxDt: location.search.includes("test") ? .5 : .05, logoCanvas, onFrame: placeLabels, onWarp: flash });
   } catch (e) { console.error(e); galaxy = null; }

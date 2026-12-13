@@ -15,6 +15,8 @@
 <div id="veil" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>
 <div id="labels"></div>
+<canvas id="hero3d" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
 
 <!-- ============ 1 · Welcome: I introduce myself, then you board ============ -->
 <section id="welcome" aria-labelledby="wTitle">
@@ -35,7 +37,7 @@
         <div class="board-txt"><b data-t="boardTitle">Board the ship</b><span id="boardHint" data-t="boardHint">Hold the button, I'll show you around.</span></div>
       </div>
       <p class="quick"><a href="#brief" data-t="briefLink">In a hurry? The 30-second brief</a></p>
-      <nav class="fast" aria-label="Quick access"><a href="#about" data-t="tAbout">About</a><a class="cv" href="assets/cv/Loick_MIAN_Resume_EN.pdf" target="_blank" rel="noopener" data-t="cvPdf">Résumé (PDF)</a><a href="#contact" data-t="tContact">Contact</a><a href="https://www.linkedin.com/in/loick-mian-843382281" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+      <nav class="fast" aria-label="Quick access"><a href="#about" data-t="tAbout">About</a><a href="#impact" data-t="tImpact">Experience</a><a href="#projects" data-t="tProjects">Projects</a><a class="cv" href="assets/cv/Loick_MIAN_Resume_EN.pdf" target="_blank" rel="noopener" data-t="cvPdf">Résumé (PDF)</a><a href="#contact" data-t="tContact">Contact</a><a href="https://www.linkedin.com/in/loick-mian-843382281" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
     </div>
   </div>
   <div class="ground" aria-hidden="true"><div class="planet"></div></div>
@@ -44,11 +46,7 @@
     <svg class="astro" id="astro" viewBox="0 0 160 230"></svg>
     <svg class="shuttle" id="shuttle" viewBox="0 0 120 220"></svg>
   </div>
-  <a class="proof-phone" id="proofPhone" href="https://mloick.github.io/SIMUFLOW/app/" target="_blank" rel="noopener">
-    <span class="pp-frame"><img src="assets/simuflow/hero-simulation.jpg" width="258" height="517" alt="SimuFlow replaying an incident workflow, step by step"></span>
-    <span class="pp-cap"><span class="pp-live"><i></i><span data-t="proofLive">Live</span></span><b>SimuFlow</b><span class="pp-sub" data-t="proofSf">Built solo · iOS, Android, web</span><span class="pp-cta" data-t="proofTry">Try the web app ↗</span></span>
-  </a>
-  <ul class="proof" id="proof"></ul>
+  <div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
 </section>
 
 <!-- ============ 2 · Inside the universe ============ -->
@@ -57,9 +55,10 @@
   <nav class="tabs" id="tabs" aria-label="Sections">
     <a href="#explore" data-tab="explore" data-t="tExplore">Explore</a>
     <a href="#about" data-tab="about" data-t="tAbout">About</a>
-    <a href="#method" data-tab="method" data-t="tMethod">Method</a>
+    <a href="#impact" data-tab="impact" data-t="tImpact">Experience</a>
+    <a href="#projects" data-tab="projects" data-t="tProjects">Projects</a>
     <a href="#skills" data-tab="skills" data-t="tSkills">Skills</a>
-    <a href="#impact" data-tab="impact" data-t="tImpact">Impact</a>
+    <a href="#method" data-tab="method" data-t="tMethod">Method</a>
     <a href="#contact" data-tab="contact" data-t="tContact">Contact</a>
   </nav>
   <div class="row">
