@@ -24,6 +24,11 @@ const X = {
     heroLead: "I'm Loick Mian, Digital Project Manager & Builder. My job is to solve real problems with solutions people actually use: a clearer process, a tool, an app, an AI workflow. From the first sketch to adoption.",
     board: "Board", boardTitle: "Board the ship", boardHint: "Hold the button. I'll show you around.",
     briefLink: "In a hurry? The 30-second brief", cvPdf: "Résumé (PDF)",
+    proofLive: "Live", proofSf: "Built solo · iOS, Android, web", proofTry: "Try the web app ↗", proofLabel: "Results from my missions",
+    proofStats: [["+", "60", "%", "faster case processing", "IMPACT PLUS", "impact"], ["−", "50", "%", "site trips, managed remotely", "Opti-Mall", "optimall"], ["", "85", "%", "adoption of the new tools", "IMPACT PLUS", "impact"], ["", "3", "", "platforms, product shipped solo", "SimuFlow", "simuflow"]],
+    chartTitle: "Before → after", chartSub: "Each bar starts from the situation I found (indexed at 100).", chartRows: [["Case processing speed", 100, 160, "IMPACT PLUS"], ["Site trips", 100, 50, "Opti-Mall"], ["Sprint blockers", 100, 80, "DreamXR"], ["Engagement", 100, 135, "SOCAR Benin"]], chartBefore: "Before", chartAfter: "After",
+    ringTitle: "Adoption", ringText: "of the new tools at IMPACT PLUS, with 30+ colleagues trained. A tool only counts once people use it.",
+    shot: "SimuFlow screen, open full size",
     bubble: ["Hi, I'm Loick. Welcome to my universe!", "I'll be your guide. Hop in the ship when you're ready.", "Fun fact: I designed and built this whole site.", "Hold the yellow button and we're off.", "Click on me to learn more about me."],
     boarding: "Buckle up!",
     tExplore: "Explore", tAbout: "About", tMethod: "Method", tSkills: "Skills", tImpact: "Impact", tContact: "Contact",
@@ -96,6 +101,11 @@ const X = {
   },
   fr: {
     resume: "CV", welcome: "Bienvenue dans mon univers",
+    proofLive: "En ligne", proofSf: "Conçu seul · iOS, Android, web", proofTry: "Essayer l'app web ↗", proofLabel: "Résultats de mes missions",
+    proofStats: [["+", "60", "%", "de rapidité de traitement des dossiers", "IMPACT PLUS", "impact"], ["−", "50", "%", "de déplacements sur site", "Opti-Mall", "optimall"], ["", "85", "%", "d'adoption des nouveaux outils", "IMPACT PLUS", "impact"], ["", "3", "", "plateformes, produit livré seul", "SimuFlow", "simuflow"]],
+    chartTitle: "Avant → après", chartSub: "Chaque barre part de la situation trouvée à mon arrivée (base 100).", chartRows: [["Vitesse de traitement des dossiers", 100, 160, "IMPACT PLUS"], ["Déplacements sur site", 100, 50, "Opti-Mall"], ["Blocages de sprint", 100, 80, "DreamXR"], ["Engagement", 100, 135, "SOCAR Bénin"]], chartBefore: "Avant", chartAfter: "Après",
+    ringTitle: "Adoption", ringText: "des nouveaux outils chez IMPACT PLUS, avec plus de 30 collaborateurs formés. Un outil ne compte que s'il est utilisé.",
+    shot: "Écran SimuFlow, ouvrir en grand",
     heroTitle: "De l'idée à <em>la réalisation.</em>",
     heroLead: "Je suis Loick Mian, chef de projet digital et builder. Mon métier : résoudre de vrais problèmes avec des solutions que les gens utilisent vraiment. Un processus plus clair, un outil, une application, un workflow IA. Du premier croquis jusqu'à l'adoption.",
     board: "Embarquer", boardTitle: "Montez à bord", boardHint: "Maintenez le bouton, je vous fais visiter.",
@@ -254,6 +264,13 @@ function applyLang() {
   if (!$("#sheet").hidden) openTab(tab, true);
   if (!$("#brief").hidden) buildBrief();
   if (!launched) say(bubbleI);
+  renderProof();
+}
+/* proof on the first screen: four results, each one opens its mission */
+function renderProof() {
+  const T = t(), ul = $("#proof"); ul.setAttribute("aria-label", T.proofLabel);
+  ul.innerHTML = T.proofStats.map((s, i) => `<li style="--i:${i}"><a href="#w-${s[5]}"><b>${s[0] ? `<small>${s[0]}</small>` : ""}<span class="n" data-n="${s[1]}">${s[1]}</span><sup>${s[2]}</sup></b><span class="pl">${esc(s[3])}</span><em>${esc(s[4])}</em></a></li>`).join("");
+  if (!renderProof.done) { renderProof.done = 1; setTimeout(() => $$("#proof .n").forEach(countUp), reduce ? 0 : 900); }
 }
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); }));
 
@@ -385,7 +402,7 @@ function renderPanel(i, animate = true) {
     ${c.case ? `<div class="case">${c.case.map((v, k) => `<div class="cs${k}"><b>${esc(T.caseL[k])}</b><p>${esc(v)}</p></div>`).join("")}</div>` : ""}
     ${c.cipher ? `<span class="mono">${esc(T.decodeHint)}</span><ul class="cipher">${c.cipher.map((l, k) => `<li tabindex="0" data-k="${k}">${"▒".repeat(Math.min(40, l.length))}</li>`).join("")}</ul>`
       : `<details class="log"${c.case ? "" : " open"}><summary>${esc(T.log)}</summary><ul class="plog">${c.log.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>`}
-    ${w.gallery ? `<div class="gallery">${w.gallery.map(g => `<img src="${g}" alt="SimuFlow screen" loading="lazy">`).join("")}</div>` : ""}
+    ${w.gallery ? `<div class="gallery" tabindex="0" aria-label="SimuFlow">${w.gallery.map(g => `<button class="shot" data-src="${g}" aria-label="${esc(T.shot)}"><img src="${g}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
     ${w.links ? `<div class="plinks">${w.links.map((l, k) => `<a class="btn sm ${k ? "" : "primary"}" href="${l.href}" target="_blank" rel="noopener">${esc(l[lang])} ↗</a>`).join("")}</div>` : ""}
     ${w.stack ? `<div class="stack">${w.stack.map(s => `<span><img src="assets/logos/${s}.svg" alt="">${s}</span>`).join("")}</div>` : ""}
     <p class="lesson">${esc(c.proves)}</p>
@@ -396,6 +413,7 @@ function renderPanel(i, animate = true) {
   $("#prevBtn").disabled = i === 0;
   $("#nextBtn").textContent = i === WORLDS.length - 1 ? `${T.tContact} →` : `${T.next} →`;
   $$("#pbody [data-link]").forEach(b => b.addEventListener("click", () => setLink(b.dataset.link)));
+  $$("#pbody .shot").forEach(b => b.addEventListener("click", () => { $("#lbImg").src = b.dataset.src; $("#lightbox").showModal(); }));
   if (c.cipher) $$("#pbody .cipher li").forEach(li => {
     const open = () => { if (li.classList.contains("done")) return; li.classList.add("done"); const src = c.cipher[+li.dataset.k], plain = src.replace(/\[\[(.*?)\]\]/g, "$1"), G = "▒░▓#%&*+=";
       if (reduce) { li.innerHTML = redacted(src); return; }
@@ -466,7 +484,13 @@ const SHEETS = {
   impact() { const T = t(), span = [2021, 2027.8], pct = v => ((v - span[0]) / (span[1] - span[0])) * 100; return `${eyebrow(4, T.impactEy)}<h2>${esc(T.impactTitle)}</h2>
     <div class="stat-grid">${T.stats.map(s => `<button class="stat" data-go="${s[5]}"><b>${s[0] ? `<small>${s[0]}</small>` : ""}<span class="n" data-n="${s[1]}" style="display:inline;margin:0;font:inherit;color:inherit">${s[1]}</span><sup>${s[2]}</sup></b><span>${esc(s[3])}</span><em>${esc(s[4])} <i>${esc(T.seeMission)} →</i></em></button>`).join("")}</div>
     <div class="card roadmap"><h3>${esc(T.roadmap)}</h3><div class="rm" style="margin-top:14px">${PHASES.map(ph => { const [a, b] = RM[ph]; return `<span>${esc(T.phases[ph][0])}</span><div class="bar"><i style="left:${pct(a)}%;width:${pct(b) - pct(a)}%"></i></div>`; }).join("")}</div>
-      <div class="rm-axis"><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div><p class="rm-status">${T.rmStatus}</p></div>`; },
+      <div class="rm-axis"><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div><p class="rm-status">${T.rmStatus}</p></div>
+    <div class="charts"><div class="card chart-card"><h3>${esc(T.chartTitle)}</h3><p class="csub">${esc(T.chartSub)}</p>
+        <div class="ba" role="list">${T.chartRows.map(([n, a, b, src], i) => `<div class="ba-row" role="listitem" style="--i:${i}" aria-label="${esc(n)}: ${a} → ${b}">
+          <div class="ba-h"><span>${esc(n)}</span><em>${esc(src)}</em></div>
+          <div class="ba-bars"><div class="ba-bar before" style="--w:${a / 1.7}%"><span>${esc(T.chartBefore)} · ${a}</span></div><div class="ba-bar after ${b < a ? "down" : "up"}" style="--w:${b / 1.7}%"><span>${esc(T.chartAfter)} · ${b}</span></div></div></div>`).join("")}</div></div>
+      <div class="card ring-card"><div class="ring-box"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="50"/><circle class="rp" cx="60" cy="60" r="50" style="--p:.85"/></svg>
+        <div class="ring-n"><b><span class="n" data-n="85">85</span><sup>%</sup></b></div></div><h3>${esc(T.ringTitle)}</h3><p>${esc(T.ringText)}</p></div></div>`; },
   contact() { const T = t(); return `<div class="contact-head"><div>${eyebrow(5, T.contactEy)}<h2>${esc(T.contactTitle)}</h2><p class="sub">${esc(T.contactSub)}</p>
       <div class="row" style="margin-top:22px"><button class="btn primary" id="toForm">${esc(T.letsBuild)}</button><a class="btn" href="https://www.linkedin.com/in/loick-mian-843382281" target="_blank" rel="noopener">${esc(T.letsLink)} ↗</a></div></div>
       <div class="endguide" aria-hidden="true"><div class="bubble on">${esc(T.endLine)}</div><svg class="astro" viewBox="0 0 160 230">${astroSVG("e")}</svg></div></div>
@@ -507,8 +531,18 @@ function openTab(name, silent) {
   if (name === "method") { showTriad(triadK); $$("#triad .tc").forEach(c => { c.addEventListener("click", () => { triadTouched = true; showTriad(c.dataset.k); }); c.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) { triadTouched = true; showTriad(c.dataset.k); } }); }); }
   if (name === "contact") bindForms();
   bindCopy();
+  watchIn($("#sheetBody"), $("#sheet .sheet-in"), silent);
+  if (FX && !silent) { FX.smooth($("#sheet .sheet-in"), $("#sheetBody")); FX.resetScroll($("#sheet .sheet-in")); FX.revealSheet($("#sheetBody"), $("#sheet .sheet-in")); }
+  if (galaxy && galaxy.setPaused) galaxy.setPaused(true);
 }
-function closeSheet(keepHash) { $("#sheet").hidden = true; document.body.classList.remove("sheet-open"); setTabUI("explore");
+/* charts grow once they are actually seen */
+function watchIn(body, scroller, instant) {
+  const els = [...body.querySelectorAll(".charts .card")]; if (!els.length) return;
+  if (reduce || instant || !("IntersectionObserver" in window)) { els.forEach(e => { e.classList.add("in"); }); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); e.target.querySelectorAll(".n").forEach(countUp); io.unobserve(e.target); } }), { root: scroller, threshold: .35 });
+  els.forEach(e => io.observe(e));
+}
+function closeSheet(keepHash) { $("#sheet").hidden = true; document.body.classList.remove("sheet-open"); setTabUI("explore"); if (galaxy && galaxy.setPaused) galaxy.setPaused(false);
   if (!launched) { history.replaceState(null, "", location.pathname + location.search); return; }
   if (!keepHash && location.hash && !location.hash.startsWith("#w-") && location.hash !== "#explore") history.replaceState(null, "", "#explore"); }
 $("#sheetClose").addEventListener("click", () => { closeSheet(); });
@@ -619,9 +653,15 @@ if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
 }
 
 /* ================= boot ================= */
+let FX = null;
+$("#lbClose").addEventListener("click", () => $("#lightbox").close());
+$("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") $("#lightbox").close(); });
 async function boot() {
   document.body.classList.add("welcome");
   applyLang(); say(0);
+  const unhide = setTimeout(() => document.documentElement.classList.remove("pre"), 2500);
+  import("./fx.js").then(m => { FX = m; clearTimeout(unhide); FX.heroIn(); FX.magnetic(".btn.gold, .btn.primary, .proof-phone, #proof a"); })
+    .catch(e => { console.warn("motion layer off", e); document.documentElement.classList.remove("pre"); });
   try {
     const { createGalaxy } = await import("./scene.js");
     galaxy = createGalaxy($("#gl"), WORLDS, { reduce, calm: true, maxDt: location.search.includes("test") ? .5 : .05, logoCanvas, onFrame: placeLabels, onWarp: flash });
