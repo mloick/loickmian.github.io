@@ -10,6 +10,9 @@ const redacted = s => esc(s).replace(/\[\[(.*?)\]\]/g, (_, w) => `<span class="r
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const byId = id => WORLDS.find(w => w.id === id);
 const idx = id => WORLDS.findIndex(w => w.id === id);
+// the guided tour follows the professional trunk; student jobs are branches you open from the first world
+const TOUR = WORLDS.map((_, i) => i).filter(i => !WORLDS[i].side);
+const nextStop = i => TOUR.find(j => j > i), prevStop = i => [...TOUR].reverse().find(j => j < i);
 
 let lang = store.get("lang", (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en");
 const qLang = location.search.match(/lang=(en|fr)/); if (qLang) lang = qLang[1];
@@ -31,7 +34,7 @@ const X = {
     boarding: "Buckle up!",
     tExplore: "Explore", tAbout: "About", tMethod: "Method", tSkills: "Skills", tImpact: "Experience", tProjects: "Projects", tContact: "Contact",
     flightPlan: "Flight plan", home: "Home", backHome: "Back to the home screen", meetMe: "Click me to learn more about me",
-    side: { studies: "Student job · alongside my studies", msc: "Student job · alongside my MSc year 1 at YNOV" }, sideGroup: "Student jobs, alongside my studies",
+    side: { studies: "Student job · alongside my studies", msc: "Student job · alongside my MSc year 1 at YNOV" }, sideGroup: "Student jobs, alongside my studies", branch: "Branch · student job",
     kpiTitle: "In numbers", goal: "Goal", seeMission: "See the mission",
     triadEy: "Where I work", triadTitle: "Business × Tech × AI. My role sits where they meet.",
     triad: [
@@ -41,10 +44,10 @@ const X = {
       { k: "core", n: "Solutions people use", q: "The overlap is where I work.", p: "A tool only counts once people adopt it. Training, feedback and change management are part of every plan I write.", ex: "85% adoption at IMPACT PLUS" }
     ],
     arrivalKicker: "15 stops · 4 phases", arrivalTitle: "Welcome aboard. Here's my universe.",
-    arrivalText: "Each world is a job, a mission or something I built. The guided tour goes from where I started to what I'm building now. Drag to turn the galaxy, scroll to zoom. The tabs above stay open to you at any time.",
+    arrivalText: "Each world is a job, a mission or something I built. The guided tour follows my professional path, from my studies to what I'm building now; the student jobs I did alongside branch off the first world. Drag to turn the galaxy, scroll to zoom. The tabs above stay open to you at any time.",
     tour: "Start the guided tour", free: "Explore freely",
     phases: { basecamp: ["Basecamp", "2021 – 2026"], command: ["First commands", "2022 – 2025"], mission: ["Current mission", "2026 – today"], frontier: ["New frontiers", "Now → 2027"] },
-    guide: { basecamp: "Where it all started: my studies, with student jobs alongside.", command: "My first projects as a project manager.", mission: "This is where I am today.", frontier: "And this is what I'm building next." },
+    guide: { basecamp: "Where it all started: my studies. The student jobs I did alongside branch off from here.", command: "My first projects as a project manager.", mission: "This is where I am today.", frontier: "And this is what I'm building next." },
     guideIdle: "Click a world, drag to turn the galaxy, scroll to zoom. Or let me take you on the tour.",
     next: "Next stop", stop: "Stop", of: "of", end: "That's the tour. Shall we talk?",
     caseL: ["Problem", "What I did", "Result"], log: "The details", skillsHere: "Skills at work here", clear: "Clear",
@@ -114,7 +117,7 @@ const X = {
     boarding: "Attachez vos ceintures !",
     tExplore: "Explorer", tAbout: "Profil", tMethod: "Méthode", tSkills: "Compétences", tImpact: "Expérience", tProjects: "Projets", tContact: "Contact",
     flightPlan: "Plan de vol", home: "Accueil", backHome: "Retour à l'accueil", meetMe: "Cliquez sur moi pour en savoir plus",
-    side: { studies: "Job étudiant · en parallèle de mes études", msc: "Job étudiant · en parallèle de mon M1 à YNOV" }, sideGroup: "Jobs étudiants, en parallèle des études",
+    side: { studies: "Job étudiant · en parallèle de mes études", msc: "Job étudiant · en parallèle de mon M1 à YNOV" }, sideGroup: "Jobs étudiants, en parallèle des études", branch: "Branche · job étudiant",
     kpiTitle: "En chiffres", goal: "Objectif", seeMission: "Voir la mission",
     triadEy: "Mon terrain de jeu", triadTitle: "Business × Tech × IA. Mon rôle se situe à l'intersection.",
     triad: [
@@ -124,10 +127,10 @@ const X = {
       { k: "core", n: "Des solutions utilisées", q: "C'est à l'intersection que je travaille.", p: "Un outil ne compte que si les gens l'adoptent. Formation, retours et conduite du changement font partie de chaque plan que j'écris.", ex: "85 % d'adoption chez IMPACT PLUS" }
     ],
     arrivalKicker: "15 escales · 4 phases", arrivalTitle: "Bienvenue à bord. Voici mon univers.",
-    arrivalText: "Chaque monde est un poste, une mission ou un projet que j'ai construit. La visite guidée part de mes débuts et va jusqu'à ce que je construis aujourd'hui. Faites glisser pour tourner la galaxie, molette pour zoomer. Les onglets en haut restent accessibles à tout moment.",
+    arrivalText: "Chaque monde est un poste, une mission ou un projet que j'ai construit. La visite guidée suit mon parcours professionnel, de mes études à ce que je construis aujourd'hui ; les jobs étudiants faits en parallèle partent du premier monde, en branches. Faites glisser pour tourner la galaxie, molette pour zoomer. Les onglets en haut restent accessibles à tout moment.",
     tour: "Lancer la visite guidée", free: "Explorer librement",
     phases: { basecamp: ["Camp de base", "2021 – 2026"], command: ["Premières missions", "2022 – 2025"], mission: ["Mission en cours", "2026 – auj."], frontier: ["Nouveaux horizons", "Auj. → 2027"] },
-    guide: { basecamp: "Tout a commencé ici : mes études, avec des jobs étudiants en parallèle.", command: "Mes premiers projets en tant que chef de projet.", mission: "Voici où j'en suis aujourd'hui.", frontier: "Et voici ce que je construis pour la suite." },
+    guide: { basecamp: "Tout a commencé ici : mes études. Les jobs étudiants faits en parallèle partent de ce monde, en branches.", command: "Mes premiers projets en tant que chef de projet.", mission: "Voici où j'en suis aujourd'hui.", frontier: "Et voici ce que je construis pour la suite." },
     guideIdle: "Cliquez sur un monde, faites glisser pour tourner la galaxie, molette pour zoomer. Ou laissez-moi vous faire la visite.",
     next: "Escale suivante", stop: "Escale", of: "sur", end: "Fin de la visite. On en parle ?",
     caseL: ["Le problème", "Ce que j'ai fait", "Le résultat"], log: "Le détail", skillsHere: "Compétences mobilisées", clear: "Effacer",
@@ -431,12 +434,14 @@ function renderPanel(i, animate = true) {
     ${w.links ? `<div class="plinks">${w.links.map((l, k) => `<a class="btn sm ${k ? "" : "primary"}" href="${l.href}" target="_blank" rel="noopener">${esc(l[lang])} ↗</a>`).join("")}</div>` : ""}
     ${w.stack ? `<div class="stack">${w.stack.map(s => `<span><img src="assets/logos/${s}.svg" alt="">${s}</span>`).join("")}</div>` : ""}
     <p class="lesson">${esc(c.proves)}</p>
+    ${i === TOUR[0] && WORLDS.some(x => x.side) ? `<span class="mono">${esc(T.sideGroup)}</span><div class="tags branches">${WORLDS.map((x, j) => x.side ? `<button class="tag" data-go="${j}" style="--c:${x.color}"><i></i>${esc(x[lang].name)}</button>` : "").join("")}</div>` : ""}
     ${linksHere.length ? `<span class="mono">${esc(T.skillsHere)}</span><div class="tags">${linksHere.map(l => `<button class="tag" data-link="${l.id}">${esc(l[lang].name)}</button>`).join("")}</div>` : ""}`;
   $("#pbody").scrollTop = 0;
   if (animate) { const p = $("#panel"); p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); $$("#pbody .kpi .n").forEach(countUp); }
-  $("#stopN").textContent = `${T.stop} ${i + 1} ${T.of} ${WORLDS.length}`;
-  $("#prevBtn").disabled = i === 0;
-  $("#nextBtn").textContent = i === WORLDS.length - 1 ? `${T.tContact} →` : `${T.next} →`;
+  $("#stopN").textContent = w.side ? T.branch : `${T.stop} ${TOUR.indexOf(i) + 1} ${T.of} ${TOUR.length}`;
+  $("#prevBtn").disabled = prevStop(i) === undefined;
+  $("#nextBtn").textContent = nextStop(i) === undefined ? `${T.tContact} →` : `${T.next} →`;
+  $$("#pbody [data-go]").forEach(b => b.addEventListener("click", () => go(+b.dataset.go)));
   $$("#pbody [data-link]").forEach(b => b.addEventListener("click", () => setLink(b.dataset.link)));
   $$("#pbody .shot").forEach(b => b.addEventListener("click", () => { $("#lbImg").src = b.dataset.src; $("#lightbox").showModal(); }));
   if (c.cipher) $$("#pbody .cipher li").forEach(li => {
@@ -461,8 +466,8 @@ function go(i) {
 }
 function closePanel() { $("#panel").hidden = true; document.body.classList.remove("panel-open"); current = -1; tour = false; if (galaxy) galaxy.overview(); renderPlan(); history.replaceState(null, "", "#explore"); }
 $("#pclose").addEventListener("click", closePanel);
-$("#nextBtn").addEventListener("click", () => current >= WORLDS.length - 1 ? (location.hash = "contact") : go(current + 1));
-$("#prevBtn").addEventListener("click", () => go(current - 1));
+$("#nextBtn").addEventListener("click", () => { const n = nextStop(current); n === undefined ? (location.hash = "contact") : go(n); });
+$("#prevBtn").addEventListener("click", () => { const p = prevStop(current); if (p !== undefined) go(p); });
 $("#tourBtn").addEventListener("click", () => { tour = true; go(0); });
 $("#freeBtn").addEventListener("click", () => { $("#arrival").hidden = true; guideSay(t().guideIdle); });
 $("#home").addEventListener("click", backHome); $("#homeBtn").addEventListener("click", backHome);
@@ -704,7 +709,7 @@ addEventListener("hashchange", route);
 addEventListener("keydown", e => {
   if (e.target.matches("input, textarea")) return;
   if (e.key === "Escape") { if (!$("#brief").hidden) $("#briefClose").click(); else if (!$("#sheet").hidden) closeSheet(); else if (!$("#panel").hidden) closePanel(); else if (activeLink) setLink(null); }
-  if (!$("#panel").hidden && $("#sheet").hidden && current >= 0) { if (e.key === "ArrowRight") $("#nextBtn").click(); if (e.key === "ArrowLeft" && current > 0) go(current - 1); }
+  if (!$("#panel").hidden && $("#sheet").hidden && current >= 0) { if (e.key === "ArrowRight") $("#nextBtn").click(); if (e.key === "ArrowLeft") $("#prevBtn").click(); }
 });
 addEventListener("pointermove", e => galaxy && galaxy.setMouse(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
 $("#gl").addEventListener("click", e => { if (!galaxy || $("#hud").hidden || !$("#sheet").hidden || galaxy.dragged()) return; const i = galaxy.pick(e.clientX, e.clientY); if (i >= 0) go(i); });

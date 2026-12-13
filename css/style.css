@@ -745,3 +745,4 @@ body.has3d .pad .bubble{right:64%;top:4%}
 @media (max-width:900px){body.has3d .pad .bubble{right:70%;top:30%;max-width:170px}}
 body.brief-open .marquee,body.sheet-open .marquee{visibility:hidden}
 @media (max-width:760px){body.has3d .pad .shuttle{width:58px;right:-6%;bottom:62px}}
+.branches .tag{display:inline-flex;align-items:center;gap:7px}.branches .tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}

@@ -165,13 +165,22 @@ export function createGalaxy(canvas, worlds, opts = {}) {
     });
   }
 
+  // the trunk: main worlds on the spiral. Branches: side worlds as moons fanning out from the first world.
+  const MAIN = worlds.map((_, i) => i).filter(i => !worlds[i].side), MW = MAIN.length, SIDE = worlds.map((_, i) => i).filter(i => worlds[i].side);
+  const step = .62 * (W - 1) / Math.max(1, MW - 1), branches = [];
+  const trunkPos = m => { const t = m / Math.max(1, MW - 1), r = lerp(172, 48, Math.pow(t, .85)), a = 1.2 + m * step; return new THREE.Vector3(Math.cos(a) * r, Math.sin(m * 1.7) * 6, Math.sin(a) * r); };
+  const root = trunkPos(0);
   worlds.forEach((w, i) => {
-    const t = i / (W - 1);
-    const r = lerp(205, 48, Math.pow(t, .85));
-    const a = 1.2 + i * .62;
-    const pos = new THREE.Vector3(Math.cos(a) * r, Math.sin(i * 1.7) * 6, Math.sin(a) * r);
+    let pos;
+    if (!w.side) pos = trunkPos(MAIN.indexOf(i));
+    else {
+      // a short branch that trails back from the first world, alternating in and out like twigs
+      const k = SIDE.indexOf(i), a = 1.2 - .15 * (k + 1), r = 172 + (k % 2 ? 20 : -6);
+      pos = new THREE.Vector3(Math.cos(a) * r, (k % 2 ? 5 : -4), Math.sin(a) * r);
+      branches.push([branches.length ? branches[branches.length - 1][1] : root, pos, w.color]);
+    }
     const g = new THREE.Group(); g.position.copy(pos); scene.add(g);
-    const size = w.size;
+    const size = w.side ? w.size * .72 : w.size;
     let body;
     if (w.kind === "rock") {
       const geo = new THREE.IcosahedronGeometry(size, 2); const p = geo.attributes.position;
@@ -238,11 +247,14 @@ export function createGalaxy(canvas, worlds, opts = {}) {
 
   /* ---------- the path between worlds (tour trajectory) ---------- */
   {
-    const curve = new THREE.CatmullRomCurve3(worldObjs.map(o => o.pos.clone()));
+    const curve = new THREE.CatmullRomCurve3(worldObjs.filter(o => !o.w.side).map(o => o.pos.clone()));
     const pts = curve.getPoints(600);
     const geo = new THREE.BufferGeometry().setFromPoints(pts);
     const m = new THREE.LineDashedMaterial({ color: 0x6ef2ff, dashSize: 1.6, gapSize: 2.4, transparent: true, opacity: .28 });
     const line = new THREE.Line(geo, m); line.computeLineDistances(); scene.add(line);
+    // thin branches out to the side moons
+    branches.forEach(([a, b, c]) => { const mid = a.clone().lerp(b, .5).add(new THREE.Vector3(0, 3, 0)); const bg = new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(40));
+      const bl = new THREE.Line(bg, new THREE.LineDashedMaterial({ color: new THREE.Color(c).lerp(new THREE.Color(0x9fc4ff), .5), dashSize: .8, gapSize: 1.2, transparent: true, opacity: .32 })); bl.computeLineDistances(); scene.add(bl); });
   }
 
   /* ---------- the ship ---------- */
