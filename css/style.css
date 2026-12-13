@@ -641,8 +641,10 @@ html[lang=fr] #launchBtn{font-size:11px;letter-spacing:0}
 #hero3d{position:fixed;z-index:32;left:0;top:0;width:0;height:0;pointer-events:auto;transition:left .9s var(--ease),top .9s var(--ease),width .9s var(--ease),height .9s var(--ease),opacity .5s,filter .6s}
 #hero3d.off{opacity:0;pointer-events:none}
 #hero3d.mini{z-index:19}
-#hero3d.warp{opacity:0;filter:blur(6px);transform:translateY(-40vh) scale(.6);transition:transform .9s cubic-bezier(.6,0,.4,1),opacity .7s .2s,filter .6s}
-body.has3d .pad .astro,body.has3d .pad .shuttle{opacity:0}
+#hero3d.warp{opacity:0;filter:blur(4px);transform:translate(30%,12%) scale(.25);transform-origin:50% 80%;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .5s .3s,filter .6s}
+body.has3d .pad .astro{opacity:0}
+/* the ship stays on the pad beside the 3D guide, and still lifts off */
+body.has3d .pad .shuttle{right:-1%;bottom:70px;width:clamp(96px,9vw,138px)}
 body.has3d .pad .astro{pointer-events:none}
 body.has3d #guide .mini{opacity:0}
 body.has3d #guide{left:calc(var(--gx) + 300px)}
@@ -742,3 +744,4 @@ body.has3d .pad::before{content:"";position:absolute;left:50%;top:48%;width:80%;
 body.has3d .pad .bubble{right:64%;top:4%}
 @media (max-width:900px){body.has3d .pad .bubble{right:70%;top:30%;max-width:170px}}
 body.brief-open .marquee,body.sheet-open .marquee{visibility:hidden}
+@media (max-width:760px){body.has3d .pad .shuttle{width:58px;right:-6%;bottom:62px}}
